@@ -17,6 +17,9 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         /* ============================================
            CSS VARIABLES FOR EASY CUSTOMIZATION
@@ -1657,6 +1660,125 @@ html[data-theme="dark"] .mg-sc-field { background:radial-gradient(circle, #e8eed
 .mg-quiz-top .mg-icon-btn { color:var(--mg-ink-strong); border-color:var(--mg-line-soft); background:var(--mg-surface-2); }
 .mg-quiz-top .mg-icon-btn:hover { border-color:var(--mg-line-blue); }
 html[data-theme="dark"] .mg-quiz-next, html[data-theme="dark"] .mg-id-opt.on, html[data-theme="dark"] .mg-quiz-mode.on { background:var(--mg-primary); border-color:var(--mg-primary); color:#fff; }
+/* ══ BT KIT (V1.8): quiz levels, water test log, photo check ══ */
+.bt-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.bt-btn { margin:0.2rem 0.3rem 0.2rem 0; }
+.bt-btn-plain { background:none; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.7rem; font:inherit; font-size:0.8rem; color:var(--link); cursor:pointer; min-height:36px; }
+.bt-btn-plain:hover { background:var(--cerulean-pale); }
+.bt-qz, .bt-tl, .bt-pc { margin:1rem 0 1.5rem; color:var(--blue-deep); }
+.bt-qz-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.9rem 1rem; margin-bottom:0.8rem; }
+.bt-qz-kicker { font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--mid-text); }
+.bt-qz-prog { font-family:'Lora',serif; font-size:1.1rem; font-weight:600; }
+.bt-qz-medals { display:flex; gap:0.25rem; color:var(--mid-text); }
+.bt-qz-titlepick, .bt-qz-name { display:block; font-size:0.82rem; margin-top:0.35rem; color:var(--mid-text); }
+.bt-qz-titlepick select, .bt-qz-name input { font:inherit; padding:0.3rem 0.5rem; border:1px solid var(--border); border-radius:6px; background:var(--white); color:var(--blue-deep); margin-left:0.3rem; }
+.bt-qz-note { font-size:0.82rem; color:var(--mid-text); margin-top:0.3rem; }
+.bt-qz-levels { display:grid; gap:0.55rem; }
+.bt-qz-level { display:flex; align-items:center; gap:0.75rem; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.7rem 0.9rem; flex-wrap:wrap; }
+.bt-qz-level.locked { opacity:0.72; }
+.bt-qz-level.passed { border-color:rgba(74,138,106,0.45); }
+.bt-qz-lnum { width:2rem; height:2rem; border-radius:50%; background:var(--cerulean-pale); display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; }
+.bt-qz-lbody { flex:1; min-width:12rem; }
+.bt-qz-lname { font-weight:600; font-family:'Lora',serif; }
+.bt-qz-diff { font-family:'DM Sans',sans-serif; font-size:0.7rem; font-weight:600; padding:0.1rem 0.45rem; border-radius:20px; background:var(--cerulean-pale); color:var(--blue-deep); margin-left:0.3rem; vertical-align:middle; }
+.bt-qz-lmeta { font-size:0.8rem; color:var(--mid-text); margin-top:0.15rem; }
+.bt-qz-cert-box { background:var(--gold-pale); border:1px solid rgba(201,168,76,0.4); border-radius:12px; padding:0.9rem 1rem; margin-top:0.8rem; }
+.bt-qz-cert-box p { margin:0.3rem 0 0.5rem; font-size:0.88rem; }
+.bt-qz-foot { margin-top:0.8rem; }
+.bt-qz-top { display:flex; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; font-size:0.8rem; color:var(--mid-text); margin-bottom:0.5rem; }
+.bt-qz-q { font-family:'Lora',serif; font-size:1.08rem; font-weight:600; margin:0.4rem 0 0.8rem; outline:none; }
+.bt-qz-opts { display:grid; gap:0.45rem; }
+.bt-qz-opt { text-align:left; font:inherit; font-size:0.9rem; padding:0.7rem 0.85rem; border-radius:10px; border:1px solid var(--border); background:var(--white); color:var(--blue-deep); cursor:pointer; min-height:44px; }
+.bt-qz-opt:hover:not([disabled]) { border-color:var(--cerulean); background:var(--cerulean-pale); }
+.bt-qz-opt.right { border-color:#2f7a52; background:rgba(74,138,106,0.14); }
+.bt-qz-opt.wrong { border-color:#b0413e; background:rgba(176,65,62,0.1); }
+.bt-qz-opt[disabled] { cursor:default; color:var(--blue-deep); }
+.bt-qz-why { margin-top:0.7rem; padding:0.7rem 0.85rem; border-radius:10px; font-size:0.88rem; background:var(--cerulean-pale); }
+.bt-qz-why a { color:var(--link); }
+.bt-qz-actions { margin-top:0.8rem; display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
+.bt-qz-result { text-align:center; background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1.2rem; }
+.bt-qz-result .bt-qz-actions { justify-content:center; }
+.bt-qz-score { font-family:'Lora',serif; font-size:2rem; font-weight:700; }
+.bt-qz-missed { text-align:left; margin-top:1rem; }
+.bt-qz-miss { border-top:1px solid var(--border-soft); padding:0.55rem 0; font-size:0.86rem; }
+.bt-qz-mq { font-weight:600; }
+.bt-qz-cert { display:none; }
+.bt-cert { font-family:'Lora',serif; text-align:center; border:6px double #c9a84c; padding:2.5rem 2rem; color:#0a1828; background:#fff; }
+.bt-cert-app { font-family:'DM Sans',sans-serif; letter-spacing:0.12em; text-transform:uppercase; font-size:0.8rem; color:#2a5298; }
+.bt-cert-h { font-size:2rem; font-weight:700; margin:0.6rem 0 1rem; }
+.bt-cert-p { font-size:0.95rem; margin:0.4rem 0; }
+.bt-cert-name { font-size:1.8rem; font-style:italic; margin:0.5rem 0; }
+.bt-cert-title { font-size:1.3rem; font-weight:700; color:#8a6410; margin:0.4rem 0 1rem; }
+.bt-cert-medals { display:flex; justify-content:center; gap:1rem; margin:1rem 0; }
+.bt-cert-l { font-family:'DM Sans',sans-serif; font-size:0.7rem; }
+@media print {
+  body.bt-printing-cert > *:not(#bt-print-cert) { display:none !important; }
+  body.bt-printing-cert #bt-print-cert { display:block !important; }
+  body.bt-printing-cert { display:block !important; background:#fff !important; }
+}
+.bt-tl-pick { margin-bottom:0.6rem; }
+.bt-tl-form { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:0.9rem 1rem; }
+.bt-tl-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(7.5rem, 1fr)); gap:0.55rem; margin-bottom:0.7rem; }
+.bt-tl-grid label { display:flex; flex-direction:column; font-size:0.76rem; font-weight:600; color:var(--mid-text); gap:0.2rem; }
+.bt-tl-grid input { font:inherit; font-size:0.9rem; padding:0.45rem 0.5rem; border:1px solid var(--border); border-radius:6px; background:var(--sand); color:var(--blue-deep); min-height:40px; }
+.bt-tl-wide { grid-column:1 / -1; }
+.bt-unit { font-weight:400; }
+.bt-tl-msg { font-size:0.82rem; color:var(--mid-text); }
+.bt-tl-warn { margin:0.9rem 0; display:grid; gap:0.4rem; }
+.bt-tl-w { padding:0.6rem 0.8rem; border-radius:10px; font-size:0.86rem; background:var(--gold-pale); border:1px solid rgba(201,168,76,0.4); }
+.bt-tl-w.info { background:var(--cerulean-pale); border-color:var(--border); }
+.bt-tl-w.ok { background:var(--moss-pale); border-color:rgba(74,138,106,0.3); }
+.bt-tl-charts { display:grid; grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:0.6rem; margin:0.8rem 0; }
+.bt-tl-chart { background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.5rem 0.6rem; margin:0; }
+.bt-tl-chart figcaption { font-size:0.8rem; font-weight:600; display:flex; justify-content:space-between; }
+.bt-tl-chart figcaption span { font-weight:400; color:var(--mid-text); }
+.bt-tl-chart svg { width:100%; height:auto; display:block; margin-top:0.3rem; }
+.bt-band { fill:rgba(74,138,106,0.16); }
+.bt-line { fill:none; stroke:var(--sapphire); stroke-width:2; }
+html[data-theme="dark"] .bt-line { stroke:#7ec0e8; }
+.bt-dot { fill:var(--sapphire); }
+html[data-theme="dark"] .bt-dot { fill:#7ec0e8; }
+.bt-tl-tablewrap { overflow-x:auto; margin:0.6rem 0; position:relative; max-width:100%; }
+.bt-tl-table td, .bt-tl-table th, .bt-pc-table td, .bt-pc-table th { white-space:nowrap; }
+.bt-bad { color:#b0413e; font-weight:700; }
+html[data-theme="dark"] .bt-bad { color:#f19a8e; }
+.bt-pc-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.6rem; }
+.bt-pc-msg { font-size:0.82rem; color:var(--mid-text); }
+.bt-pc-picks { font-size:0.86rem; background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.6rem 0.8rem; }
+.bt-pc-hint { font-size:0.78rem; color:var(--mid-text); margin-top:0.25rem; }
+.bt-pc-thumb { width:56px; height:42px; object-fit:cover; border-radius:6px; display:block; }
+.bt-pc-none, .bt-pc-sci { font-size:0.75rem; color:var(--mid-text); }
+.bt-pc-table td.bt-pc-src { white-space:normal; min-width:12rem; font-size:0.78rem; }
+.bt-pc-table td { vertical-align:middle; }
+.bt-pc-findrow td { white-space:normal !important; }
+.bt-pc-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(11rem, 1fr)); gap:0.6rem; }
+.bt-pc-cand { margin:0; background:var(--white); border:1px solid var(--border); border-radius:10px; padding:0.4rem; font-size:0.72rem; }
+.bt-pc-cand img { width:100%; height:8rem; object-fit:cover; border-radius:6px; display:block; margin-bottom:0.3rem; }
+.bt-pc-cand a { color:var(--link); }
+/* ══ Microscopy Guide V5.6 ══ */
+.mg18-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+.mg18-table th { text-align:left; font-weight:600; color:var(--blue-deep); border-bottom:1px solid var(--border); padding:0.45rem 0.5rem; }
+.mg18-table td { border-bottom:1px solid var(--border); padding:0.45rem 0.5rem; color:var(--blue-deep); }
+.mg-page-quizlv .bt-qz { margin-top:0.5rem; }
+#mgReview .bt-pc { margin-top:0.6rem; }
+.mg18-table thead th { background:none !important; color:var(--blue-deep) !important; }
+
+/* Contrast to 4.5:1 (V5.6) */
+:root { --color-sidebar-active:#1f6fa8; }
+html[data-theme="dark"] { --color-sidebar-active:#1f6fa8; }
+.nav-item.active .nav-item-scientific { color:#e8f3fb; }
+.filter-chip.active { background:#1f6fa8; border-color:#1f6fa8; }
+.nav-section-title { color:#b4c2c3; }
+.mg-gal-note { color:#4a5568; }
+html[data-theme="dark"] .mg-gal-note { color:#a3b4c2; }
+.nav-button:disabled { background:#e2e6ea; color:#4a5560; opacity:1; }
+html[data-theme="dark"] .nav-button:disabled { background:#1a2833; color:#a3b4c2; }
+:root { --color-text-light:#5d6d70; }
+.mg-vis { color:#4a5568; }
+html[data-theme="dark"] .mg-vis { color:#a3b4c2; }
+.mg-xl-link { color:#22663f; }
+html[data-theme="dark"] .mg-xl-link { color:#8fd694; }
+html[data-theme="dark"] .mg-gallery-empty { color:#c5d3de; }
 </style>
 </head>
 <body>
@@ -1668,7 +1790,7 @@ html[data-theme="dark"] .mg-quiz-next, html[data-theme="dark"] .mg-id-opt.on, ht
     <nav class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <h1>🔬 Microscopic Life Field Guide</h1>
-            <div class="version" id="appVersionBadge">Version 5.4</div>
+            <div class="version" id="appVersionBadge">Version 5.5</div>
         </div>
         
         <!-- SEARCH BAR -->
@@ -2201,6 +2323,11 @@ html[data-theme="dark"] .mg-quiz-next, html[data-theme="dark"] .mg-id-opt.on, ht
                 <details class="mg-faq"><summary>Can I print parts of the guide?</summary><p>Yes: the field card button on each group page, the worksheet in the Beginner's path, and your browser's normal print command for any page.</p></details>
                 <details class="mg-faq"><summary>How do I get the guide on my phone's home screen?</summary><p>Open it in your phone's browser, then use the browser's share or menu button and choose Add to Home Screen.</p></details>
             </template>
+            <template id="mgQuizLvTpl">
+              <h2 id="pg-quiz-levels">🏅 Quiz levels</h2>
+              <p>Five levels, from first drops to field expert. Each round draws 10 of the level's 12 questions. Score 8 to pass and open the next level; 9 earns silver and a perfect 10 earns gold. Every answer explains itself, and progress stays in this browser.</p>
+              <div class="bt-qz" id="mg18Quiz"></div>
+            </template>
 
             
             <div class="module-navigation">
@@ -2251,7 +2378,7 @@ html[data-theme="dark"] .mg-quiz-next, html[data-theme="dark"] .mg-id-opt.on, ht
     <script>
 // Version: change this one value once per session or major change (V5.2, V5.3 ...).
 // It shows at the top of the sidebar (also the phone menu) and is saved in My Samples backups.
-var APP_VERSION = 'V5.4';
+var APP_VERSION = 'V5.6';
 // Keyboard: Enter or Space on items marked data-kb (sidebar items, search results). Audit batch C.
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -3894,6 +4021,7 @@ function mgHandleHash() {
   if (h === 'media-review') { mgReviewOpen(); return; }
   if (h === 'field-collection') { mgShowField(); return; }
   if (h === 'learn' || h === 'help') { mgShowPage(h); return; }
+  if (h === 'quiz-levels') { mgShowPage('quizlv'); return; }
   var G = window.MicroscopeGuide;
   var gi = -1;
   G.modules.forEach(function (m, k) { if (m.id === h) gi = k; });
@@ -4174,6 +4302,7 @@ function mgInit() {
   mgHomeInit();
   mgPagesInit();
   mgSeasonPanel();
+  if (typeof mg18Init === 'function') mg18Init();
   document.addEventListener('click', function (e) {
     var t = e.target.closest('.mg-term');
     if (t) { e.stopPropagation(); mgGlossPop(t); }
@@ -5135,6 +5264,9 @@ function mgToolsInit() {
     item('mgToolHelp', '\u2753', 'Help & FAQ', 'How to use the guide') +
     item('mgToolTheme', mgThemeLabel(pref).split(' ')[0], mgThemeLabel(pref).replace(/^\S+\s/, ''), 'Auto, dark or light');
   nav.parentNode.insertBefore(sec, nav.nextSibling);
+  // Field Sampling & Equipment is the first Tools entry (V5.5); it keeps its id so page highlighting still works.
+  var fld = document.getElementById('nav-field');
+  if (fld) sec.insertBefore(fld, sec.children[1] || null);
   var act = { mgToolKeys: function () { mgKeyOpen(); }, mgToolScope: mgScopeOpen, mgToolHelp: function () { mgShowPage('help'); }, mgToolSeason: function () { document.getElementById('sidebar').classList.remove('mobile-open'); mgSeasonShow(); }, mgToolSize: mgSizeOpen, mgToolGloss: function () { mgGlossOpen(); }, mgToolId: mgIdOpen, mgToolQuiz: function () { document.getElementById('sidebar').classList.remove('mobile-open'); mgQuizOpen(); },
     mgToolCmp: function () {
       document.getElementById('sidebar').classList.remove('mobile-open');
@@ -5474,6 +5606,7 @@ function mgSisterLinks() {
   // The family list, same order and wording in every beneathtrees guide (audit batch B, 30 Nov 2026).
   s.innerHTML = '<div class="nav-section-title">More from beneathtrees.org</div>' +
     item(MG_MDB_URL, '🔬', 'MicroscopeDB', 'Microscope makers, models and specifications') +
+    item(MG18_FH_URL, '🐠', 'The Freshwater Handbook', 'Freshwater aquariums from setup to troubleshooting') +
     item(MG_LW_URL, '🌿', 'Living Water', 'Walstad-style planted aquariums') +
     item(MG_SS_URL, '🦐', 'The Shrimp Shelf', 'Keeping and breeding freshwater shrimp') +
     item('https://beneathtrees.org/Houseplant_Guide/', '🪴', 'Houseplant Guide', 'Sourced care for 100 houseplants') +
@@ -5526,6 +5659,7 @@ function mgReviewOpen() {
     '<div class="mg-quiz-actions" style="justify-content:flex-start"><button type="button" class="mg-quiz-next" id="mgNcGo">Run names check</button></div><div id="mgNcOut"></div>' +
     '<h3 class="mg-rev-h">ID helper check</h3><p class="mg-quiz-intro">Runs test descriptions through the ID helper and confirms each one ranks its group first. Run it after changing MG_ID_TRAITS.</p>' +
     '<div class="mg-quiz-actions" style="justify-content:flex-start"><button type="button" class="mg-quiz-next" id="mgIdTestGo">Run the check</button></div><div id="mgIdTestOut"></div>' +
+    '<h3 class="mg-rev-h">Photo check</h3><p class="mg-quiz-intro">Checks every species card for a verified photo and lists where it came from. Download the CSV to review; use Find photos to pick a freely licensed photo for a card (saved in this browser; export the picks to have them built in).</p><div class="bt-pc" id="mg18PhotoCheck"></div>' +
     '<h3 class="mg-rev-h">Your own photos</h3><p class="mg-quiz-intro">Put one of your photos on a species card, marked From the author\u2019s microscope.</p><div id="mgAuPanel"></div></div></div>';
   v.classList.add('open');
   var sel = document.getElementById('mgRevGroup'), q = document.getElementById('mgRevQuery');
@@ -5536,6 +5670,7 @@ function mgReviewOpen() {
   document.getElementById('mgRevGo').addEventListener('click', mgReviewSearch);
   document.getElementById('mgNcGo').addEventListener('click', function () { mgNamesCheck(document.getElementById('mgNcOut')); });
   mgAuthorPanel(document.getElementById('mgAuPanel'));
+  if (typeof mg18PhotoMount === 'function') mg18PhotoMount();
   document.getElementById('mgIdTestGo').addEventListener('click', function () {
     var r = mgIdSelfTest(), bad = r.filter(function (x) { return !x.ok; });
     document.getElementById('mgIdTestOut').innerHTML = '<p class="mg-nc-sum">' + (r.length - bad.length) + ' of ' + r.length + ' test descriptions land on the right group.</p>' +
@@ -7110,7 +7245,7 @@ const Collembola = {
     },
     {
       title: 'Parthenogenesis',
-      fact: 'Several springtail species (like Isotoma viridis) are entirely parthenogenetic - populations consist only of females that reproduce without males. This allows rapid population growth when conditions are favorable'
+      fact: 'Several springtail species (like Folsomia candida) are entirely parthenogenetic - populations consist only of females that reproduce without males. This allows rapid population growth when conditions are favorable'
     }
   ],
   
@@ -7589,7 +7724,7 @@ const Tardigrada = {
     },
     {
       title: 'Cryptobiosis champions',
-      fact: 'Can survive without food or water for 30+ years in the desiccated "tun" state, reviving within hours of rehydration. The longest confirmed survival is 30 years.'
+      fact: 'Can survive without food or water for years in the desiccated "tun" state, reviving within hours of rehydration. Dried tardigrades have revived after about a decade; frozen ones from Antarctic moss revived after 30 years (2016).'
     },
     {
       title: 'Extreme survival',
@@ -7609,7 +7744,7 @@ const Tardigrada = {
     },
     {
       title: 'Genome thieves',
-      fact: 'Up to 17.5% of tardigrade DNA acquired from bacteria, plants, and fungi through horizontal gene transfer - the highest proportion known in any animal!'
+      fact: 'A 2015 study claimed 17.5% of a tardigrade genome came from bacteria, plants and fungi; later work showed most of that was contamination, and the true share is only about 1-2%. A good lesson in checking big claims!'
     },
     {
       title: 'DNA protection',
@@ -7821,7 +7956,7 @@ const Nematoda = {
       ],
       abundance: 'Very common',
       identificationDifficulty: 'Moderate',
-      ecologicalNotes: 'THE model organism - 6 Nobel Prizes! Entire cell lineage mapped. First multicellular genome sequenced (1998). Feeds on bacteria. Laboratory staple for developmental biology, neuroscience, aging research',
+      ecologicalNotes: 'THE model organism - 4 Nobel Prizes! Entire cell lineage mapped. First multicellular genome sequenced (1998). Feeds on bacteria. Laboratory staple for developmental biology, neuroscience, aging research',
       similarSpecies: 'C. briggsae - very similar, requires molecular analysis'
     },
     {
@@ -8009,7 +8144,7 @@ const Nematoda = {
         {
           genus: 'Caenorhabditis',
           characteristics: 'Small, bacterial feeders, hermaphroditic (C. elegans)',
-          example: 'C. elegans - THE model organism, 6 Nobel Prizes!'
+          example: 'C. elegans - THE model organism, 4 Nobel Prizes!'
         },
         {
           genus: 'Rhabditis',
@@ -8089,7 +8224,7 @@ const Nematoda = {
     },
     {
       title: 'Nobel Prize species',
-      fact: 'C. elegans research has led to 6 Nobel Prizes (as of 2024) in Physiology/Medicine. Every cell in its body has been mapped and traced from egg to adult.'
+      fact: 'C. elegans research has led to 4 Nobel Prizes (2002, 2006, 2008 and 2024). Every cell in its body has been mapped and traced from egg to adult.'
     },
     {
       title: 'Deep life',
@@ -8097,7 +8232,7 @@ const Nematoda = {
     },
     {
       title: 'Perfect anatomy',
-      fact: 'Adult C. elegans hermaphrodites always have exactly 959 cells, males have 1,031 cells - no more, no less. This invariant cell number is unique among animals.'
+      fact: 'Adult C. elegans hermaphrodites always have exactly 959 cells, males have 1,031 cells - no more, no less. This fixed cell number, called eutely, is rare among animals (rotifers and tardigrades share it).'
     },
     {
       title: 'Genetic pioneers',
@@ -9008,7 +9143,7 @@ const Euglenozoa = {
       seasonality: 'Year-round',
       commonName: 'Jumping bodo',
       authority: 'Ehrenberg, 1838',
-      size: '10-20 µm',
+      size: '4-10 µm',
       distribution: 'Cosmopolitan',
       habitat: 'Decaying vegetation, organic-rich water',
       distinguishingFeatures: [
@@ -9050,7 +9185,7 @@ const Euglenozoa = {
     {
       group: 'Dinoflagellates',
       genus: 'Peridinium',
-      species: 'bipunctatum',
+      species: 'cinctum',
       seasonality: 'Spring-fall, peaks in summer',
       commonName: 'Common freshwater peridinium',
       authority: 'Ehrenb., 1838',
@@ -9267,7 +9402,7 @@ const Euglenozoa = {
         {
           genus: 'Peridinium',
           characteristics: 'Roughly spherical, armored with visible plate sutures',
-          example: 'P. bipunctatum - common spherical armored form in SE US ponds'
+          example: 'P. cinctum - common spherical armored form in ponds and lakes'
         },
         {
           genus: 'Gymnodinium',
@@ -10373,7 +10508,7 @@ const Ostracoda = {
     },
     {
       title: 'Bioluminescent love',
-      fact: 'Some marine ostracods (Vargula) produce spectacular synchronized glowing courtship displays visible from space - used in WWII as emergency lights!'
+      fact: 'Some marine ostracods (Vargula) produce spectacular synchronized glowing courtship displays of light-producing mucus - dried Vargula were used by Japanese soldiers in WWII as a dim light source!'
     },
     {
       title: 'Sexual extremes',
@@ -11588,7 +11723,7 @@ const Ciliophora = {
       ],
       abundance: 'Extremely common',
       identificationDifficulty: 'Easy - shape and behavior diagnostic',
-      ecologicalNotes: 'THE iconic ciliate and model organism! Appears in 5-7 day hay infusions. Feeds on bacteria swept into oral groove by cilia. Can learn to avoid obstacles and shows primitive memory. Swimming speed equivalent to human swimming 30+ mph! Used extensively in teaching and research for over 300 years',
+      ecologicalNotes: 'THE iconic ciliate and model organism! Appears in 5-7 day hay infusions. Feeds on bacteria swept into oral groove by cilia. Can learn to avoid obstacles and shows primitive memory. Swimming speed equivalent to a human swimming about 20 mph! Used extensively in teaching and research for over 300 years',
       similarSpecies: 'P. aurelia - smaller (120-180µm), P. bursaria - green from algae'
     },
     {
@@ -11914,7 +12049,7 @@ const Ciliophora = {
     },
     {
       title: 'Speed demons',
-      fact: 'Paramecium swims over 4 body lengths per second - equivalent to a 6-foot human swimming 30+ mph (faster than Olympic record)!'
+      fact: 'Paramecium swims about 5 body lengths per second - equivalent to a 6-foot human swimming about 20 mph, three times faster than any Olympic swimmer!'
     },
     {
       title: 'Solar-powered predators',
@@ -11987,7 +12122,7 @@ const Amoebozoa = {
   
   taxonomy: {
     supergroup: 'Amoebozoa',
-    classes: 'Tubulinea (naked amoebas and lobose testate amoebas such as Arcella), Lobosa',
+    classes: 'Tubulinea (naked amoebas and lobose testate amoebas such as Arcella), within the subphylum Lobosa',
     note: 'Euglypha and other filose testate amoebas (Testaceafilosea) belong to Rhizaria, not Amoebozoa; they are included here because they look alike and are collected the same way',
     orders: '~15 orders',
     families: '~40 families',
@@ -12398,7 +12533,7 @@ const Amoebozoa = {
     },
     {
       title: 'Model organism fame',
-      fact: 'Amoeba proteus has been used in cell biology research and education since the 1700s! One of first protozoa observed by van Leeuwenhoek. Still essential teaching organism today.'
+      fact: 'Amoeba proteus has been used in cell biology research and education since the 1700s! It was first drawn by Rösel von Rosenhof in 1755. Still essential teaching organism today.'
     },
     {
       title: 'Everywhere microscopic',
@@ -12984,7 +13119,7 @@ const Bacillariophyta = {
     },
     {
       title: 'Invisible blooms made visible',
-      fact: 'Didymosphenia geminata produces the only freshwater diatom bloom visible to the naked eye - its thick "rock snot" stalks can blanket entire stream substrates, yet it paradoxically thrives in clean, unpolluted water rather than nutrient-rich conditions'
+      fact: 'Didymosphenia geminata produces the best-known freshwater diatom bloom visible to the naked eye - its thick "rock snot" stalks can blanket entire stream substrates, yet it paradoxically thrives in clean, unpolluted water rather than nutrient-rich conditions'
     }
   ],
   
@@ -13513,7 +13648,7 @@ const Oligochaeta = {
     {
       title: 'Symbiotic algae',
       date: '',
-      fact: 'Aeolosoma quaternarium harbors symbiotic green algae (Chlorella) inside its oil droplets, making it mixotrophic - it can both eat and photosynthesize!'
+      fact: 'The bright droplets of Aeolosoma are colored glands in the skin, not stored food or algae; their color (red, orange or yellow-green) helps tell the species apart.'
     },
     {
       title: 'Microscopic abundance',
@@ -14326,7 +14461,7 @@ const Microturbellaria = {
   taxonomy: {
     kingdom: 'Animalia',
     phylum: 'Platyhelminthes',
-    class: 'Turbellaria',
+    class: 'Turbellaria (an informal grouping of free-living flatworms, not a formal class today)',
     orders: 'Multiple orders; focusing on microscopic freshwater species',
     families: '~30 families with microscopic species',
     genera: '~200 genera in freshwater',
@@ -14566,7 +14701,7 @@ const Microturbellaria = {
       family: 'Prorhynchidae',
       genus: 'Geocentrophora',
       species: 'sphyrocephala',
-      commonName: 'Hammer-headed geocentr',
+      commonName: 'Hammer-headed geocentrophora',
       authority: 'de Man, 1876',
       size: '1-3mm',
       distribution: 'Holarctic',
@@ -15467,13 +15602,13 @@ const InsectaAquaticLarvae = {
       order: 'Odonata',
       suborder: 'Anisoptera',
       family: 'Gomphidae',
-      genus: 'Gomphus',
+      genus: 'Gomphurus',
       species: 'externus',
-      commonName: 'Dragonhunter naiad',
-      authority: 'Hagen in Selys, 1858',
-      size: '30-40mm (late instar)',
-      distribution: 'Eastern North America',
-      habitat: 'Rivers and large streams; burrowers in sand/silt',
+      commonName: 'Plains clubtail naiad (formerly Gomphus externus)',
+      authority: '(Hagen in Selys, 1858)',
+      size: '25-33mm (late instar)',
+      distribution: 'Central and eastern North America',
+      habitat: 'Moderately flowing rivers and large streams with muddy or sandy bottoms; burrows in silt and sand',
       distinguishingFeatures: [
         'Sprawling legs (splayed outward)',
         'Flattened body, no dorsal spines',
@@ -15485,7 +15620,7 @@ const InsectaAquaticLarvae = {
       abundance: 'Common in suitable rivers',
       identificationDifficulty: 'Moderate',
       seasonality: '2-4 year development; summer emergence',
-      ecologicalNotes: 'One of largest North American dragonflies (adults 75mm+). Naiads are voracious predators of other insects, small fish. Indicator of silt-free substrates. Sensitive to pollution',
+      ecologicalNotes: 'A large clubtail (adults 52-60mm). Naiads lie buried in silt or sand and ambush other insects. Females can lay over 5,000 eggs. Not to be confused with the dragonhunter (Hagenius brevistylus), a different, larger clubtail',
       similarSpecies: 'Other Gomphidae; require examination of labial mask and cerci'
     },
     {
@@ -15517,15 +15652,15 @@ const InsectaAquaticLarvae = {
       family: 'Perlidae',
       genus: 'Acroneuria',
       species: 'abnormis',
-      commonName: 'Giant stonefly naiad',
-      authority: 'Newman, 1838',
+      commonName: 'Common stone naiad',
+      authority: '(Newman, 1838)',
       size: '20-35mm',
       distribution: 'Eastern North America',
       habitat: 'Rocky streams and rivers; riffles',
       distinguishingFeatures: [
         'Large, robust body',
         'Two long cerci',
-        'No gills (respiration through cuticle)',
+        'Tufts of branched gills on the thorax, at the leg bases',
         'Two claws per leg',
         'Long antennae',
         'Yellow-brown with dark patterns',
@@ -15535,7 +15670,7 @@ const InsectaAquaticLarvae = {
       identificationDifficulty: 'Moderate',
       seasonality: '2-3 year development; spring-early summer emergence',
       ecologicalNotes: 'Important predator in stream ecosystems. Feeds on other aquatic insects including mayflies and chironomids. Indicator of clean, well-oxygenated water. Intolerant of pollution and warming',
-      similarSpecies: 'Other Perlidae genera (Perlesta, Neoperla); gill absence diagnostic for family'
+      similarSpecies: 'Other Perlidae genera (Perlesta, Neoperla); branched thoracic gills mark the family'
     },
     {
       order: 'Plecoptera',
@@ -16308,7 +16443,7 @@ const InsectaAquaticLarvae = {
     {
       title: 'Most diverse aquatic animals',
       date: '',
-      fact: 'Aquatic insects represent the most diverse group of freshwater animals, with over 25,000 species worldwide. Diptera (flies) alone have more aquatic species than all vertebrates combined'
+      fact: 'Aquatic insects represent the most diverse group of freshwater animals, with over 25,000 species worldwide. Diptera (flies) have more aquatic species than any other insect order'
     },
     {
       title: 'Biological indicators',
@@ -16343,17 +16478,17 @@ const InsectaAquaticLarvae = {
     {
       title: 'Living fossils',
       date: '',
-      fact: 'Water pennies (Psephenidae larvae) are so specialized for fast water that they\'ve remained virtually unchanged for 150 million years. Their circular sucker-like body can withstand current velocities that would sweep away other insects'
+      fact: 'Water pennies (Psephenidae larvae) are so specialized for fast water that they belong to an ancient beetle family. Their circular sucker-like body can withstand current velocities that would sweep away other insects'
     },
     {
       title: 'Jet propulsion',
       date: '',
-      fact: 'Dragonfly naiads can escape predators by forcibly expelling water from their rectum (where their gills are), creating jet propulsion. Some can move 50 body lengths per second using this method'
+      fact: 'Dragonfly naiads can escape predators by forcibly expelling water from their rectum (where their gills are), creating jet propulsion. Some can shoot forward several body lengths in a fraction of a second'
     },
     {
       title: 'Disease vectors',
       date: '',
-      fact: 'Mosquito larvae (Culicidae) are responsible for transmitting diseases that affect billions of humans. But only 10% of ~3,600 mosquito species bite humans - most are important detritivores in aquatic ecosystems'
+      fact: 'Mosquito larvae (Culicidae) are responsible for transmitting diseases that affect billions of humans. But only a small share of the roughly 3,600 mosquito species regularly bite people - their larvae are important filter feeders in aquatic ecosystems'
     },
     {
       title: 'Biodiversity hotspots',
@@ -17032,7 +17167,7 @@ const GreenAlgaeDesmids = {
       distinguishingFeatures: [
         'CRESCENT or banana-shaped - unmistakable!',
         'Two semicells form elongate curved shape',
-        'Prominent terminal vacuoles with gypsum crystals (moving crystals!)',
+        'Prominent terminal vacuoles with barium sulfate crystals (moving crystals!)',
         'Single axial chloroplast with multiple pyrenoids',
         'Tapered pointed ends',
         'Smooth or striated cell wall',
@@ -17041,7 +17176,7 @@ const GreenAlgaeDesmids = {
       ],
       abundance: 'Extremely common in southeastern US freshwater',
       identificationDifficulty: 'Easy - crescent shape immediately diagnostic',
-      ecologicalNotes: 'THE iconic desmid! Crescent shape instantly recognizable even at low magnification. Terminal vacuoles contain calcium sulfate (gypsum) crystals that exhibit Brownian motion - dancing crystals visible under microscope provide quick confirmation. Common in slightly acidic to neutral waters across Georgia ponds, lakes, and wetlands. Single most frequently encountered desmid in freshwater samples. Over 100 species described - species-level ID requires measuring cell dimensions and curvature',
+      ecologicalNotes: 'THE iconic desmid! Crescent shape instantly recognizable even at low magnification. Terminal vacuoles contain barium sulfate crystals (long thought to be gypsum) that exhibit Brownian motion - dancing crystals visible under microscope provide quick confirmation. Common in slightly acidic to neutral waters across Georgia ponds, lakes, and wetlands. Single most frequently encountered desmid in freshwater samples. Over 100 species described - species-level ID requires measuring cell dimensions and curvature',
       similarSpecies: 'Penium - cylindrical, not curved; Pleurotaenium - elongate but straight, not curved'
     },
     {
@@ -17390,7 +17525,7 @@ const GreenAlgaeDesmids = {
     },
     {
       title: 'Dancing crystals',
-      fact: 'Closterium terminal vacuoles contain gypsum (calcium sulfate) crystals that exhibit Brownian motion - the crystals dance and jiggle under the microscope, creating a mesmerizing display visible even at 100x magnification!'
+      fact: 'Closterium terminal vacuoles contain barium sulfate crystals (long thought to be gypsum) that exhibit Brownian motion - the crystals dance and jiggle under the microscope, creating a mesmerizing display visible even at 100x magnification!'
     },
     {
       title: 'Spiral candy cane',
@@ -17402,7 +17537,7 @@ const GreenAlgaeDesmids = {
     },
     {
       title: 'Living snowflakes',
-      fact: 'Micrasterias desmids are called "living snowflakes" due to their intricate, symmetrical lobed patterns. No two species have identical patterns - over 300 species described based on lobe arrangements!'
+      fact: 'Micrasterias desmids are called "living snowflakes" due to their intricate, symmetrical lobed patterns. No two species have identical patterns - about 70 species are recognized, with many more named varieties!'
     },
     {
       title: 'Tube connection romance',
@@ -18340,6 +18475,556 @@ if (typeof window !== 'undefined' && window.MicroscopeGuide) {
   window.MicroscopeGuide.registerModule(ResourcesAndFurtherReading);
 }
 
+</script>
+<script>
+'use strict';
+// ═════════════════════════════════════════════════════════════════
+// BT KIT (beneathtrees shared tools, Dec 2026): quiz with levels,
+// water test log with trends, Photo check with photo picks, helpers.
+// Ported from The Freshwater Handbook for the generation 1 guides.
+// ES5 and string concatenation only (house rule for these files).
+// Each app passes its own storage key and content; nothing here
+// touches the app's own code.
+// ═════════════════════════════════════════════════════════════════
+var BT = (function () {
+  'use strict';
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function load(key, def) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; } catch (e) { return def; } }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function download(name, text, type) {
+    try {
+      var b = new Blob([text], { type: type || 'text/plain' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    } catch (e) { /* downloads blocked */ }
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function el(id) { return document.getElementById(id); }
+  // App class names the kit borrows for buttons, tables and form rows (The Shrimp Shelf's by default).
+  var CLS = { btn: 'ss-link-btn', table: 'data-table', prose: 'prose', row: 'tool-row', label: 'tool-label', select: 'tool-select' };
+  function setClasses(o) { for (var k in o) CLS[k] = o[k]; }
+
+  // ── Medals and badges (drawn, no images) ──
+  var MEDAL = { gold: ['#d9a82b', '#8a6410', 'Gold'], silver: ['#b9c2cc', '#6b7680', 'Silver'], bronze: ['#c98a4f', '#7a4b20', 'Bronze'] };
+  function medalSVG(kind, size) {
+    var m = MEDAL[kind]; size = size || 34;
+    if (!m) return '<svg class="bt-medal" width="' + size + '" height="' + size + '" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 4"/></svg>';
+    return '<svg class="bt-medal" width="' + size + '" height="' + size + '" viewBox="0 0 40 40" role="img" aria-label="' + m[2] + ' medal">' +
+      '<path d="M12 2h6l3 9h-6zM28 2h-6l-3 9h6z" fill="' + m[1] + '"/>' +
+      '<circle cx="20" cy="24" r="13" fill="' + m[0] + '" stroke="' + m[1] + '" stroke-width="2"/>' +
+      '<path d="M20 16l2.4 5 5.4.6-4 3.7 1.1 5.3L20 28l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#fff" fill-opacity=".85"/></svg>';
+  }
+
+  // ═══ QUIZ WITH LEVELS ═══
+  // cfg: { key, app, mount (element id), levels: [{ name, diff, title, qs: [{ q, a, w: [3], why, link }] }],
+  //        link: function (link) -> { href, label, onclick? }, bonusTitle, pass (8), size (10) }
+  function Quiz(cfg) {
+    this.cfg = cfg; cfg.pass = cfg.pass || 8; cfg.size = cfg.size || 10;
+    this.st = load(cfg.key, null) || { levels: {}, run: null, title: '', name: '' };
+    if (!this.st.levels) this.st.levels = {};
+    this.armReset = false;
+  }
+  Quiz.prototype.save = function () { save(this.cfg.key, this.st); };
+  Quiz.prototype.lv = function (i) { return this.st.levels[i] || { best: 0, medal: '', attempts: 0, passed: false }; };
+  Quiz.prototype.unlocked = function (i) { return i === 0 || this.lv(i - 1).passed; };
+  Quiz.prototype.allPassed = function () { for (var i = 0; i < this.cfg.levels.length; i++) if (!this.lv(i).passed) return false; return true; };
+  Quiz.prototype.allGold = function () { for (var i = 0; i < this.cfg.levels.length; i++) if (this.lv(i).medal !== 'gold') return false; return true; };
+  Quiz.prototype.titles = function () {
+    var t = [], self = this;
+    this.cfg.levels.forEach(function (L, i) { if (self.lv(i).passed) t.push(L.title); });
+    if (this.cfg.bonusTitle && this.allGold()) t.push(this.cfg.bonusTitle);
+    return t;
+  };
+  Quiz.prototype.root = function () { return el(this.cfg.mount); };
+  Quiz.prototype.render = function () {
+    var r = this.root(); if (!r) return;
+    if (this.st.run) { this.renderQ(); return; }
+    var self = this, c = this.cfg, html = '';
+    var done = c.levels.filter(function (L, i) { return self.lv(i).passed; }).length;
+    var titles = this.titles();
+    html += '<div class="bt-qz-head"><div><div class="bt-qz-kicker">Your progress</div><div class="bt-qz-prog">' + done + ' of ' + c.levels.length + ' levels passed</div>' +
+      (titles.length ? '<label class="bt-qz-titlepick">Title shown: <select data-bt="title">' + titles.map(function (t) { return '<option' + (t === (self.st.title || titles[titles.length - 1]) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label>' : '<div class="bt-qz-note">Pass Level 1 to earn your first title.</div>') +
+      '</div><div class="bt-qz-medals">' + c.levels.map(function (L, i) { return medalSVG(self.lv(i).medal, 30); }).join('') + '</div></div>';
+    html += '<div class="bt-qz-levels">';
+    c.levels.forEach(function (L, i) {
+      var s = self.lv(i), open = self.unlocked(i);
+      html += '<div class="bt-qz-level' + (open ? '' : ' locked') + (s.passed ? ' passed' : '') + '">' +
+        '<div class="bt-qz-lnum">' + (open ? (i + 1) : '🔒') + '</div>' +
+        '<div class="bt-qz-lbody"><div class="bt-qz-lname">Level ' + (i + 1) + ': ' + esc(L.name) + ' <span class="bt-qz-diff">' + esc(L.diff) + '</span></div>' +
+        '<div class="bt-qz-lmeta">' + (s.attempts ? 'Best ' + s.best + ' of ' + c.size + (s.medal ? ', ' + MEDAL[s.medal][2] + ' medal' : '') + ' · ' + s.attempts + ' tr' + (s.attempts === 1 ? 'y' : 'ies') : (open ? L.qs.length + ' questions, ' + c.size + ' per round. Pass with ' + c.pass + '.' : 'Pass Level ' + i + ' to unlock')) +
+        (s.passed ? ' · Title: ' + esc(L.title) : '') + '</div></div>' +
+        medalSVG(s.medal, 30) +
+        (open ? '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + i + '">' + (s.attempts ? 'Play again' : 'Start') + '</button>' : '') +
+        '</div>';
+    });
+    html += '</div>';
+    if (this.allPassed()) {
+      html += '<div class="bt-qz-cert-box"><div class="bt-qz-lname">🎓 All levels passed</div><p>Print your certificate.</p>' +
+        '<label class="bt-qz-name">Name on the certificate <input type="text" data-bt="name" maxlength="60" value="' + esc(this.st.name || '') + '"></label>' +
+        '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="cert">🖨 Print certificate</button></div>';
+    }
+    html += '<div class="bt-qz-foot"><button type="button" class="bt-btn-plain" data-bt="reset">' + (this.armReset ? 'Tap again to erase all quiz progress' : 'Reset quiz progress') + '</button></div>' +
+      '';
+    r.innerHTML = html;
+    this.bind();
+  };
+  Quiz.prototype.bind = function () {
+    var self = this, r = this.root();
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b || b.tagName === 'SELECT' || b.tagName === 'INPUT') return;
+      var a = b.getAttribute('data-bt');
+      if (a === 'start') self.start(+b.getAttribute('data-i'));
+      else if (a === 'answer') self.answer(+b.getAttribute('data-k'));
+      else if (a === 'next') self.next();
+      else if (a === 'quit') { self.st.run = null; self.save(); self.render(); }
+      else if (a === 'levels') { self.st.run = null; self.save(); self.render(); }
+      else if (a === 'cert') self.cert();
+      else if (a === 'reset') {
+        if (!self.armReset) { self.armReset = true; self.render(); return; }
+        var nm = self.st.name; self.st = { levels: {}, run: null, title: '', name: nm }; self.armReset = false; self.save(); self.render();
+      }
+    };
+    r.onchange = function (e) {
+      var t = e.target; if (!t || !t.getAttribute) return;
+      if (t.getAttribute('data-bt') === 'title') { self.st.title = t.value; self.save(); }
+      if (t.getAttribute('data-bt') === 'name') { self.st.name = t.value; self.save(); }
+    };
+  };
+  Quiz.prototype.start = function (i) {
+    var L = this.cfg.levels[i]; if (!L || !this.unlocked(i)) return;
+    var order = shuffle(L.qs.map(function (q, k) { return k; })).slice(0, this.cfg.size);
+    this.st.run = { level: i, order: order, opts: order.map(function (k) { return shuffle([0, 1, 2, 3]); }), i: 0, score: 0, missed: [], answered: -1 };
+    this.save(); this.renderQ();
+  };
+  Quiz.prototype.cur = function () { var R = this.st.run; return this.cfg.levels[R.level].qs[R.order[R.i]]; };
+  Quiz.prototype.optText = function (q, k) { return k === 0 ? q.a : q.w[k - 1]; };
+  Quiz.prototype.renderQ = function () {
+    var R = this.st.run, r = this.root(); if (!R || !r) return;
+    if (R.i >= R.order.length) { this.finish(); return; }
+    var L = this.cfg.levels[R.level], q = this.cur(), self = this, ans = R.answered;
+    var html = '<div class="bt-qz-top"><span>Level ' + (R.level + 1) + ': ' + esc(L.name) + '</span><span>Question ' + (R.i + 1) + ' of ' + R.order.length + ' · Score ' + R.score + '</span></div>' +
+      '<div class="bt-qz-q" id="' + this.cfg.mount + '-q" tabindex="-1">' + esc(q.q) + '</div><div class="bt-qz-opts">';
+    R.opts[R.i].forEach(function (k) {
+      var cls = 'bt-qz-opt';
+      if (ans >= 0) { if (k === 0) cls += ' right'; else if (k === ans) cls += ' wrong'; }
+      html += '<button type="button" class="' + cls + '" data-bt="answer" data-k="' + k + '"' + (ans >= 0 ? ' disabled' : '') + '>' + esc(self.optText(q, k)) + (ans >= 0 && k === 0 ? ' ✓' : (ans >= 0 && k === ans ? ' ✗' : '')) + '</button>';
+    });
+    html += '</div>';
+    if (ans >= 0) {
+      var lk = q.link && this.cfg.link ? this.cfg.link(q.link) : null;
+      html += '<div class="bt-qz-why ' + (ans === 0 ? 'ok' : 'no') + '" role="status"><strong>' + (ans === 0 ? 'Right.' : 'Not quite.') + '</strong> ' + esc(q.why) +
+        (lk ? ' <a href="' + esc(lk.href) + '"' + (lk.onclick ? ' onclick="' + esc(lk.onclick) + '"' : '') + '>Read more: ' + esc(lk.label) + '</a>' : '') + '</div>' +
+        '<div class="bt-qz-actions"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="next" id="' + this.cfg.mount + '-next">' + (R.i + 1 < R.order.length ? 'Next question' : 'See my result') + '</button></div>';
+    } else {
+      html += '<div class="bt-qz-actions"><button type="button" class="bt-btn-plain" data-bt="quit">Leave this round</button></div>';
+    }
+    r.innerHTML = html; this.bind();
+    var f = el(this.cfg.mount + (ans >= 0 ? '-next' : '-q')); if (f && f.focus) try { f.focus({ preventScroll: ans < 0 }); } catch (e) { f.focus(); }
+  };
+  Quiz.prototype.answer = function (k) {
+    var R = this.st.run; if (!R || R.answered >= 0) return;
+    R.answered = k;
+    if (k === 0) R.score++; else R.missed.push(R.order[R.i]);
+    this.save(); this.renderQ();
+  };
+  Quiz.prototype.next = function () { var R = this.st.run; if (!R) return; R.i++; R.answered = -1; this.save(); this.renderQ(); };
+  Quiz.prototype.finish = function () {
+    var R = this.st.run, c = this.cfg, L = c.levels[R.level], s = this.lv(R.level);
+    var medal = R.score >= c.size ? 'gold' : R.score >= c.size - 1 ? 'silver' : R.score >= c.pass ? 'bronze' : '';
+    var rank = { '': 0, bronze: 1, silver: 2, gold: 3 };
+    var wasPassed = s.passed;
+    s.attempts = (s.attempts || 0) + 1; s.best = Math.max(s.best || 0, R.score);
+    if (rank[medal] > rank[s.medal || '']) s.medal = medal;
+    if (R.score >= c.pass) s.passed = true;
+    this.st.levels[R.level] = s;
+    if (s.passed && !wasPassed) this.st.title = L.title;
+    var missed = R.missed.map(function (k) { return L.qs[k]; });
+    this.st.run = null; this.save();
+    var next = R.level + 1 < c.levels.length && s.passed;
+    var html = '<div class="bt-qz-result"><div class="bt-qz-big">' + medalSVG(medal, 64) + '</div>' +
+      '<div class="bt-qz-score">' + R.score + ' of ' + R.order.length + '</div>' +
+      '<p>' + (R.score >= c.pass ? (medal === 'gold' ? 'Perfect round! ' : '') + 'Level passed' + (medal ? ' with a ' + MEDAL[medal][2].toLowerCase() + ' medal' : '') + '. Title earned: <strong>' + esc(L.title) + '</strong>.' + (next && !wasPassed ? ' Level ' + (R.level + 2) + ' is now open.' : '') : 'You need ' + c.pass + ' to pass. Read the explanations below and try again.') + '</p>' +
+      (this.allGold() && c.bonusTitle ? '<p>Gold on every level: you are a <strong>' + esc(c.bonusTitle) + '</strong>!</p>' : '') +
+      (missed.length ? '<div class="bt-qz-missed"><div class="bt-qz-lname">Review what you missed</div>' + missed.map(function (q) { return '<div class="bt-qz-miss"><div class="bt-qz-mq">' + esc(q.q) + '</div><div>Answer: <strong>' + esc(q.a) + '</strong>. ' + esc(q.why) + '</div></div>'; }).join('') + '</div>' : '') +
+      '<div class="bt-qz-actions"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + R.level + '">Play this level again</button>' +
+      (next ? '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="start" data-i="' + (R.level + 1) + '">Go to Level ' + (R.level + 2) + '</button>' : '') +
+      '<button type="button" class="bt-btn-plain" data-bt="levels">All levels</button></div></div>';
+    this.root().innerHTML = html; this.bind();
+  };
+  Quiz.prototype.cert = function () {
+    var c = this.cfg, self = this, box = el('bt-print-cert');
+    if (!box) { box = document.createElement('div'); box.id = 'bt-print-cert'; box.className = 'bt-qz-cert'; document.body.appendChild(box); }
+    var d = new Date();
+    box.innerHTML = '<div class="bt-cert"><div class="bt-cert-app">' + esc(c.app) + '</div><div class="bt-cert-h">Certificate of Achievement</div>' +
+      '<div class="bt-cert-p">This certifies that</div><div class="bt-cert-name">' + esc(this.st.name || 'A dedicated keeper') + '</div>' +
+      '<div class="bt-cert-p">passed every level of the ' + esc(c.app) + ' quiz and holds the title</div>' +
+      '<div class="bt-cert-title">' + esc(this.st.title || this.titles().slice(-1)[0] || '') + '</div>' +
+      '<div class="bt-cert-medals">' + c.levels.map(function (L, i) { return '<div>' + medalSVG(self.lv(i).medal, 44) + '<div class="bt-cert-l">' + esc(L.name) + '</div></div>'; }).join('') + '</div>' +
+      '<div class="bt-cert-p">' + d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + ' · beneathtrees.org</div></div>';
+    document.body.classList.add('bt-printing-cert');
+    var off = function () { document.body.classList.remove('bt-printing-cert'); window.removeEventListener('afterprint', off); };
+    window.addEventListener('afterprint', off);
+    setTimeout(function () { try { window.print(); } catch (e) { /* print blocked */ } setTimeout(off, 1500); }, 60);
+  };
+
+  // ═══ WATER TEST LOG ═══
+  // cfg: { mount, tanks: function () -> [{ id, name, tests: [] }], save: function (), params: [{ k, label, unit, ok:[lo,hi], ideal:[lo,hi], step }],
+  //        analyze: function (tank, tests) -> [{ level: 'warn'|'info', text }], app, emptyHtml }
+  function TestLog(cfg) { this.cfg = cfg; this.active = null; }
+  TestLog.prototype.tank = function () {
+    var ts = this.cfg.tanks(), self = this, t = null;
+    ts.some(function (x) { if (x.id === self.active) { t = x; return true; } return false; });
+    if (!t) { t = ts[0] || null; this.active = t ? t.id : null; }
+    if (t && !t.tests) t.tests = [];
+    return t;
+  };
+  TestLog.prototype.render = function () {
+    var r = el(this.cfg.mount); if (!r) return;
+    var c = this.cfg, ts = c.tanks(), t = this.tank(), self = this;
+    if (!t) { r.innerHTML = c.emptyHtml; this.bind(); return; }
+    var tests = t.tests.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var html = '<div class="' + CLS.row + ' bt-tl-pick"><label class="' + CLS.label + '" for="' + c.mount + '-tank">Tank</label><select class="' + CLS.select + '" id="' + c.mount + '-tank" data-bt="tank">' +
+      ts.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === t.id ? ' selected' : '') + '>' + esc(x.name || 'Tank') + '</option>'; }).join('') + '</select></div>';
+    html += '<form class="bt-tl-form" data-bt="form"><div class="bt-tl-grid"><label>Date <input type="date" name="date" value="' + today() + '" required></label>' +
+      c.params.map(function (p) { return '<label>' + esc(p.label) + (p.unit ? ' <span class="bt-unit">' + esc(p.unit) + '</span>' : '') + ' <input type="number" name="' + p.k + '" step="' + (p.step || 'any') + '" min="0" inputmode="decimal"></label>'; }).join('') +
+      '<label class="bt-tl-wide">Note <input type="text" name="note" maxlength="140" placeholder="Water change, new shrimp, dosed minerals..."></label></div>' +
+      '<button type="submit" class="' + CLS.btn + ' bt-btn">Save test</button> <span class="bt-tl-msg" role="status"></span></form>';
+    var warns = c.analyze(t, tests);
+    if (tests.length) {
+      html += '<div class="bt-tl-warn">' + (warns.length ? warns.map(function (w) { return '<div class="bt-tl-w ' + (w.level || 'warn') + '">' + (w.level === 'info' ? 'ℹ️ ' : '⚠️ ') + esc(w.text) + '</div>'; }).join('') : '<div class="bt-tl-w ok">✓ No warnings from your recent tests.</div>') + '</div>';
+      html += '<div class="bt-tl-charts">' + c.params.map(function (p) { return self.chart(p, tests); }).join('') + '</div>';
+      html += '<div class="bt-tl-tablewrap"><table class="' + CLS.table + ' bt-tl-table"><thead><tr><th>Date</th>' + c.params.map(function (p) { return '<th>' + esc(p.label) + '</th>'; }).join('') + '<th>Note</th><th><span class="bt-sr">Delete</span></th></tr></thead><tbody>' +
+        tests.slice().reverse().map(function (x) {
+          return '<tr><td>' + esc(x.date) + '</td>' + c.params.map(function (p) { var v = x[p.k]; var bad = v != null && v !== '' && p.ok && (v < p.ok[0] || v > p.ok[1]); return '<td' + (bad ? ' class="bt-bad"' : '') + '>' + (v == null || v === '' ? '–' : esc(v)) + '</td>'; }).join('') +
+            '<td>' + esc(x.note || '') + '</td><td><button type="button" class="bt-btn-plain" data-bt="del" data-id="' + esc(x.id) + '" aria-label="Delete the test from ' + esc(x.date) + '">✕</button></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<button type="button" class="bt-btn-plain" data-bt="csv">⬇ Download tests (CSV)</button>';
+    } else html += '<p class="' + CLS.prose + '">No tests logged for this tank yet. Your first saved test appears here, with charts once there are two or more.</p>';
+    r.innerHTML = html; this.bind();
+  };
+  TestLog.prototype.chart = function (p, tests) {
+    var pts = tests.filter(function (x) { return x[p.k] != null && x[p.k] !== ''; });
+    if (pts.length < 2) return '';
+    var W = 260, H = 86, pad = 6, vals = pts.map(function (x) { return +x[p.k]; });
+    var lo = Math.min.apply(null, vals.concat(p.ok ? [p.ok[0]] : [])), hi = Math.max.apply(null, vals.concat(p.ok ? [p.ok[1]] : []));
+    if (hi === lo) { hi += 1; lo -= 1; }
+    var span = hi - lo; lo -= span * 0.1; hi += span * 0.1;
+    var t0 = Date.parse(pts[0].date), t1 = Date.parse(pts[pts.length - 1].date); if (t1 === t0) t1 = t0 + 864e5;
+    function X(d) { return pad + (Date.parse(d) - t0) / (t1 - t0) * (W - 2 * pad); }
+    function Y(v) { return H - pad - (v - lo) / (hi - lo) * (H - 2 * pad); }
+    var band = p.ideal ? '<rect x="0" y="' + Y(p.ideal[1]).toFixed(1) + '" width="' + W + '" height="' + Math.max(1, Y(p.ideal[0]) - Y(p.ideal[1])).toFixed(1) + '" class="bt-band"/>' : '';
+    var line = pts.map(function (x, i) { return (i ? 'L' : 'M') + X(x.date).toFixed(1) + ' ' + Y(+x[p.k]).toFixed(1); }).join(' ');
+    var last = pts[pts.length - 1];
+    return '<figure class="bt-tl-chart"><figcaption>' + esc(p.label) + ' <span>latest ' + esc(last[p.k]) + (p.unit ? ' ' + esc(p.unit) : '') + '</span></figcaption>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(p.label) + ' over ' + pts.length + ' tests, latest ' + esc(last[p.k]) + '">' + band +
+      '<path d="' + line + '" class="bt-line"/>' + pts.map(function (x) { return '<circle cx="' + X(x.date).toFixed(1) + '" cy="' + Y(+x[p.k]).toFixed(1) + '" r="2.6" class="bt-dot"/>'; }).join('') + '</svg></figure>';
+  };
+  TestLog.prototype.bind = function () {
+    var self = this, r = el(this.cfg.mount); if (!r) return;
+    r.onchange = function (e) { if (e.target.getAttribute && e.target.getAttribute('data-bt') === 'tank') { self.active = e.target.value; self.render(); } };
+    r.onsubmit = function (e) {
+      e.preventDefault(); var t = self.tank(); if (!t) return;
+      var f = e.target, rec = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: f.date.value || today(), note: f.note.value.trim() }, any = false;
+      self.cfg.params.forEach(function (p) { var v = f[p.k].value; if (v !== '') { rec[p.k] = Math.round(parseFloat(v) * 100) / 100; any = true; } });
+      if (!any) { var m = r.querySelector('.bt-tl-msg'); if (m) m.textContent = 'Enter at least one reading.'; return; }
+      t.tests.push(rec); self.cfg.save(); self.render();
+      var m2 = r.querySelector('.bt-tl-msg'); if (m2) m2.textContent = 'Saved.';
+    };
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b) return;
+      var a = b.getAttribute('data-bt'), t = self.tank(); if (!t) return;
+      if (a === 'del') { t.tests = t.tests.filter(function (x) { return x.id !== b.getAttribute('data-id'); }); self.cfg.save(); self.render(); }
+      if (a === 'csv') {
+        var cols = ['date'].concat(self.cfg.params.map(function (p) { return p.k; })).concat(['note']);
+        var rows = [cols.join(',')].concat(t.tests.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) { return cols.map(function (k) { return csvCell(x[k]); }).join(','); }));
+        download((self.cfg.app || 'tests') + '-' + (t.name || 'tank').replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '-tests-' + today() + '.csv', rows.join('\n'), 'text/csv');
+      }
+    };
+  };
+  // Least-squares slope per day over tests that have this value, within the last `days`.
+  function slope(tests, k, days) {
+    var end = tests.length ? Date.parse(tests[tests.length - 1].date) : 0;
+    var pts = tests.filter(function (x) { return x[k] != null && x[k] !== '' && end - Date.parse(x.date) <= days * 864e5; });
+    if (pts.length < 3) return null;
+    var xs = pts.map(function (x) { return Date.parse(x.date) / 864e5; }), ys = pts.map(function (x) { return +x[k]; });
+    var n = xs.length, mx = xs.reduce(function (a, b) { return a + b; }, 0) / n, my = ys.reduce(function (a, b) { return a + b; }, 0) / n, num = 0, den = 0;
+    for (var i = 0; i < n; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+    return den ? num / den : null;
+  }
+  function lastOf(tests, k) { for (var i = tests.length - 1; i >= 0; i--) if (tests[i][k] != null && tests[i][k] !== '') return tests[i]; return null; }
+
+  // ═══ PHOTO CHECK AND PHOTO PICKS ═══
+  // cfg: { mount, app, picksKey, items: function () -> [{ id, name, sci, kind }],
+  //        lookup: function (item) -> Promise({ status: 'ok'|'missing', source, page, image, credit, note }),
+  //        onPick: function (id, pick|null) }
+  var LIC_OK = /^(cc[ -]?by|cc[ -]?by[ -]?sa|cc0|public domain|pd)/i;
+  function stripHtml(s) { var d = document.createElement('div'); d.innerHTML = s || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function PhotoCheck(cfg) { this.cfg = cfg; this.rows = []; this.running = false; this.found = {}; }
+  PhotoCheck.prototype.picks = function () { return load(this.cfg.picksKey, {}); };
+  PhotoCheck.prototype.render = function () {
+    var r = el(this.cfg.mount); if (!r) return;
+    var c = this.cfg, picks = this.picks(), np = Object.keys(picks).length, self = this, items = c.items();
+    var html = '<div class="bt-pc-bar"><button type="button" class="' + CLS.btn + ' bt-btn" data-bt="run"' + (this.running ? ' disabled' : '') + '>' + (this.running ? 'Checking…' : '🔎 Run Photo check (' + items.length + ' photos)') + '</button>' +
+      (this.rows.length ? ' <button type="button" class="bt-btn-plain" data-bt="csv">⬇ Download CSV</button>' : '') +
+      ' <span class="bt-pc-msg" role="status">' + (this.msg || '') + '</span></div>';
+    html += '<div class="bt-pc-picks">Your photo picks in this browser: <strong>' + np + '</strong>' +
+      (np ? ' <button type="button" class="bt-btn-plain" data-bt="export">⬇ Export picks (JSON)</button> <button type="button" class="bt-btn-plain" data-bt="clear">Clear picks</button>' : '') +
+      '<div class="bt-pc-hint">Send the exported file in a chat to have your picks built into the guide for every visitor.</div></div>';
+    var list = this.rows.length ? this.rows : items.map(function (it) { return { item: it, status: picks[it.id] ? 'pick' : '', source: picks[it.id] ? 'Your pick' : '' }; });
+    html += '<div class="bt-tl-tablewrap"><table class="' + CLS.table + ' bt-pc-table"><thead><tr><th>Photo</th><th>Name</th><th>Status</th><th>Source</th><th><span class="bt-sr">Find</span></th></tr></thead><tbody>' +
+      list.map(function (row) {
+        var it = row.item, pk = picks[it.id];
+        var img = pk ? pk.src : row.image;
+        return '<tr data-id="' + esc(it.id) + '"><td>' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" class="bt-pc-thumb">' : '<span class="bt-pc-none">none</span>') + '</td>' +
+          '<td><strong>' + esc(it.name) + '</strong><div class="bt-pc-sci">' + esc(it.sci || '') + '</div></td>' +
+          '<td>' + (pk ? '⭐ Your pick' : row.status === 'ok' ? '✓ ok' : row.status === 'missing' ? '✖ missing' : row.status === 'error' ? 'could not check' : '–') + '</td>' +
+          '<td class="bt-pc-src">' + esc(pk ? pk.credit : (row.source || '')) + (row.note ? '<div class="bt-pc-sci">' + esc(row.note) + '</div>' : '') + '</td>' +
+          '<td><button type="button" class="bt-btn-plain" data-bt="find" data-id="' + esc(it.id) + '">Find photos</button></td></tr>' +
+          (self.findOpen === it.id ? '<tr class="bt-pc-findrow"><td colspan="5"><div class="bt-pc-find" id="' + c.mount + '-find">' + (self.findHtml || 'Searching…') + '</div></td></tr>' : '');
+      }).join('') + '</tbody></table></div>';
+    r.innerHTML = html; this.bind();
+  };
+  PhotoCheck.prototype.bind = function () {
+    var self = this, r = el(this.cfg.mount);
+    r.onclick = function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bt]') : null; if (!b) return;
+      var a = b.getAttribute('data-bt');
+      if (a === 'run') self.run();
+      else if (a === 'csv') self.csv();
+      else if (a === 'export') download(self.cfg.app + '-photo-picks-' + today() + '.json', JSON.stringify({ app: self.cfg.app, kind: 'photo-picks', version: self.cfg.version || '', date: today(), picks: self.picks() }, null, 2), 'application/json');
+      else if (a === 'clear') { var p = self.picks(); save(self.cfg.picksKey, {}); Object.keys(p).forEach(function (id) { self.cfg.onPick(id, null); }); self.render(); }
+      else if (a === 'find') { var id = b.getAttribute('data-id'); if (self.findOpen === id) { self.findOpen = null; self.render(); } else self.find(id); }
+      else if (a === 'use') {
+        var it = self.found[b.getAttribute('data-k')]; if (!it) return;
+        var picks = self.picks(); picks[self.findOpen] = it; save(self.cfg.picksKey, picks); self.cfg.onPick(self.findOpen, it);
+        self.findOpen = null; self.msg = 'Pick saved for this browser. Reload the page if the card does not update.'; self.render();
+      }
+      else if (a === 'unpick') { var p2 = self.picks(); delete p2[self.findOpen]; save(self.cfg.picksKey, p2); self.cfg.onPick(self.findOpen, null); self.findOpen = null; self.render(); }
+    };
+  };
+  PhotoCheck.prototype.run = function () {
+    var self = this, items = this.cfg.items(), i = 0, out = [];
+    this.running = true; this.rows = []; this.msg = '0 of ' + items.length; this.render();
+    function nextOne() {
+      if (i >= items.length) { self.running = false; self.rows = out; var ok = out.filter(function (x) { return x.status === 'ok'; }).length; self.msg = 'Done: ' + ok + ' of ' + out.length + ' have a photo.'; self.render(); return; }
+      var it = items[i++];
+      Promise.resolve().then(function () { return self.cfg.lookup(it); }).then(function (res) { res = res || { status: 'missing' }; res.item = it; out.push(res); }, function () { out.push({ item: it, status: 'error' }); })
+        .then(function () { self.msg = i + ' of ' + items.length; var m = el(self.cfg.mount) && el(self.cfg.mount).querySelector('.bt-pc-msg'); if (m) m.textContent = self.msg; setTimeout(nextOne, 120); });
+    }
+    nextOne();
+  };
+  PhotoCheck.prototype.csv = function () {
+    var picks = this.picks(), cols = ['id', 'name', 'sci', 'kind', 'status', 'source', 'page', 'image', 'credit', 'note'];
+    var rows = [cols.join(',')].concat(this.rows.map(function (r) {
+      var pk = picks[r.item.id];
+      var v = { id: r.item.id, name: r.item.name, sci: r.item.sci, kind: r.item.kind, status: pk ? 'pick' : r.status, source: pk ? 'Your pick' : r.source, page: pk ? pk.page : r.page, image: pk ? pk.src : r.image, credit: pk ? pk.credit : r.credit, note: r.note || '' };
+      return cols.map(function (k) { return csvCell(v[k]); }).join(',');
+    }));
+    download(this.cfg.app + '-photo-check-' + today() + '.csv', rows.join('\n'), 'text/csv');
+  };
+  PhotoCheck.prototype.find = function (id) {
+    var self = this, it = null;
+    this.cfg.items().some(function (x) { if (x.id === id) { it = x; return true; } return false; });
+    if (!it) return;
+    this.findOpen = id; this.findHtml = 'Searching Wikimedia Commons and Openverse for freely licensed photos…'; this.found = {}; this.render();
+    var q = it.sci || it.name;
+    var commons = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480';
+    var ov = 'https://api.openverse.org/v1/images/?page_size=12&license=by,by-sa,cc0,pdm&q=' + encodeURIComponent(q);
+    function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+    var res = [];
+    Promise.all([
+      get(commons).then(function (j) {
+        var pages = j && j.query && j.query.pages ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }) : [];
+        pages.forEach(function (p) {
+          var ii = p.imageinfo && p.imageinfo[0]; if (!ii) return; var md = ii.extmetadata || {};
+          var lic = md.LicenseShortName ? md.LicenseShortName.value : ''; if (!LIC_OK.test(lic)) return;
+          var who = stripHtml(md.Artist ? md.Artist.value : '') || 'Unknown author';
+          res.push({ src: ii.thumburl || ii.url, page: ii.descriptionurl, credit: who + ', ' + lic + ', via Wikimedia Commons', title: p.title.replace(/^File:/, ''), from: 'Wikimedia Commons' });
+        });
+      }).catch(function () { /* Commons unreachable */ }),
+      get(ov).then(function (j) {
+        (j && j.results || []).forEach(function (x) {
+          var lic = (x.license === 'cc0' ? 'CC0' : x.license === 'pdm' ? 'Public domain' : 'CC ' + String(x.license || '').toUpperCase() + (x.license_version ? ' ' + x.license_version : ''));
+          res.push({ src: x.thumbnail || x.url, page: x.foreign_landing_url || x.url, credit: (x.creator || 'Unknown author') + ', ' + lic + ', via ' + (x.source || x.provider || 'Openverse'), title: x.title || '', from: 'Openverse: ' + (x.source || x.provider || '') });
+        });
+      }).catch(function () { /* Openverse unreachable */ })
+    ]).then(function () {
+      self.found = {};
+      res.forEach(function (x, k) { self.found[k] = x; });
+      var pk = self.picks()[id];
+      self.findHtml = (res.length ? '<div class="bt-pc-grid">' + res.map(function (x, k) {
+        return '<figure class="bt-pc-cand"><img src="' + esc(x.src) + '" alt="' + esc(x.title) + '" loading="lazy"><figcaption>' + esc(x.credit) + ' · <a href="' + esc(x.page) + '" target="_blank" rel="noopener">source ↗</a></figcaption>' +
+          '<button type="button" class="' + CLS.btn + ' bt-btn" data-bt="use" data-k="' + k + '">Use this photo</button></figure>';
+      }).join('') + '</div>' : '<p>No freely licensed photos found (or the photo services could not be reached).</p>') +
+        (pk ? '<button type="button" class="bt-btn-plain" data-bt="unpick">Remove my pick for this one</button>' : '');
+      self.render();
+    });
+  };
+
+  return { setClasses: setClasses, esc: esc, load: load, save: save, today: today, download: download, shuffle: shuffle, medalSVG: medalSVG,
+    Quiz: Quiz, TestLog: TestLog, PhotoCheck: PhotoCheck, slope: slope, lastOf: lastOf };
+})();
+
+// ═════════════════════════════════════════════════════════════════
+// V5.6 (Dec 2026): Quiz levels with medals, Photo check in Media
+// review, The Freshwater Handbook in the family list. Uses the shared
+// BT kit above.
+// ═════════════════════════════════════════════════════════════════
+BT.setClasses({ btn: 'mg-link-btn', table: 'mg18-table', prose: 'mg-quiz-intro', row: 'mg-form-row', label: 'mg18-label', select: 'mg18-select' });
+var MG18_QUIZ_KEY = 'mg_quizlevels_v1';
+var MG18_PICKS_KEY = 'mg_photopicks_v1';
+var MG18_FH_URL = 'https://beneathtrees.org/Freshwater_Handbook/';
+
+// Photo picks made in this browser (Media review) win over online photos.
+(function () {
+  var picks = BT.load(MG18_PICKS_KEY, {});
+  Object.keys(picks).forEach(function (slug) {
+    var p = picks[slug];
+    if (p && p.src && !(MG_PHOTO_OVERRIDES[slug] && MG_PHOTO_OVERRIDES[slug].author)) MG_PHOTO_OVERRIDES[slug] = { src: p.src, credit: p.credit || '', link: p.page || '' };
+  });
+})();
+
+var MG18_LEVELS = [
+  { name: 'First Drops', diff: 'Beginner', title: 'Drop Watcher', qs: [
+    { q: 'Which three kinds of microscopic life does this guide sort organisms into?', a: 'Tiny animals, protists and algae', w: ['Fish, frogs and snails', 'Viruses, bacteria and fungi only', 'Plants, rocks and minerals'], why: 'The home page groups everything as microscopic animals, protists and algae.', link: 'home' },
+    { q: 'Tardigrades are also called...', a: 'Water bears or moss piglets', w: ['Sea monkeys', 'Water fleas', 'Slipper animals'], why: '"Tardigrada" means slow walker.', link: 'tardigrada' },
+    { q: 'Where is a good first place to collect tardigrades?', a: 'Moss from a roof, wall or tree', w: ['Tap water', 'Sea water', 'Dry sand'], why: 'Soak the moss in water and look in the runoff.', link: 'tardigrada' },
+    { q: 'Paramecium is a...', a: 'Ciliate, covered in beating cilia', w: ['Tiny worm', 'Diatom', 'Water mite'], why: 'Its cilia row it through the water like oars.', link: 'ciliophora' },
+    { q: 'What are diatom shells made of?', a: 'Silica, a kind of glass', w: ['Calcium like a snail shell', 'Chitin like an insect', 'Wood'], why: 'The glass shell is called a frustule.', link: 'bacillariophyta' },
+    { q: 'Euglena finds light with...', a: 'A red eyespot', w: ['Two compound eyes', 'Its tail fin', 'A pair of antennae'], why: 'The eyespot shades a light sensor so it can tell direction.', link: 'euglenozoa' },
+    { q: 'What gives rotifers their name, "wheel bearers"?', a: 'A crown of beating cilia that looks like spinning wheels', w: ['Round wheels on their legs', 'They roll along the bottom', 'A wheel-shaped shell'], why: 'The cilia sweep food toward the mouth.', link: 'rotifera' },
+    { q: 'A Daphnia "water flea" is really a...', a: 'Crustacean', w: ['Insect', 'Flea', 'Protist'], why: 'Cladocerans are related to shrimp and crabs.', link: 'cladocera' },
+    { q: 'What is Volvox?', a: 'A green algal colony shaped like a hollow ball', w: ['A single giant cell', 'A tiny jellyfish', 'A bacterium'], why: 'Hundreds to thousands of cells roll it through the water.', link: 'volvocales' },
+    { q: 'Cyanobacteria ("blue-green algae") are actually...', a: 'Bacteria that photosynthesize', w: ['Green plants', 'Fungi', 'Animals'], why: 'They were making oxygen more than 2.4 billion years ago.', link: 'cyanobacteria' },
+    { q: 'Which magnification should you start a new slide at?', a: 'The lowest power, then work up', w: ['The highest oil lens', 'Any, it does not matter', 'Only the 100x objective'], why: 'Low power shows more of the slide so you can find things.', link: 'field' },
+    { q: 'Hydra catches food with...', a: 'Stinging tentacles', w: ['A sticky tongue', 'A spider web', 'Its shell'], why: 'Hydra is a tiny freshwater relative of jellyfish.', link: 'cnidaria-bryozoa-sponges' }
+  ] },
+  { name: 'Protists', diff: 'Intermediate', title: 'Protist Spotter', qs: [
+    { q: 'Ciliates carry two kinds of nucleus. What does the large macronucleus do?', a: 'Runs everyday cell life', w: ['Only stores food', 'Only handles sex', 'Makes the shell'], why: 'The small micronucleus is kept for sexual exchange.', link: 'ciliophora' },
+    { q: 'Why does Vorticella snap back on its stalk?', a: 'A contractile thread in the stalk coils in milliseconds', w: ['The stalk is a spring of glass', 'It is blown by currents', 'Another cell pulls it'], why: 'The thread is called the spasmoneme.', link: 'ciliophora' },
+    { q: 'Which ciliate is a large blue trumpet?', a: 'Stentor coeruleus', w: ['Paramecium caudatum', 'Coleps hirtus', 'Euplotes patella'], why: 'It can reach about 2 mm and is visible to the naked eye.', link: 'ciliophora' },
+    { q: 'Why is Paramecium bursaria green?', a: 'It carries symbiotic Chlorella algae', w: ['It is a plant', 'It ate green dye', 'Its cilia are green'], why: 'It eats bacteria and also uses sugars from the algae.', link: 'ciliophora' },
+    { q: 'How does Amoeba proteus move?', a: 'By flowing out pseudopods', w: ['With a whip-like flagellum', 'With eight legs', 'By jet propulsion'], why: 'It has no fixed shape.', link: 'amoebozoa' },
+    { q: 'Arcella and Difflugia are...', a: 'Testate amoebas that live in a shell (test)', w: ['Diatoms', 'Rotifers', 'Snails'], why: 'Difflugia builds its test from sand grains it chooses.', link: 'amoebozoa' },
+    { q: 'Heliozoans ("sun animalcules") catch prey with...', a: 'Stiff radiating arms called axopodia', w: ['A sticky net', 'Cilia on a mouth groove', 'Pincers'], why: 'The sun shape evolved in several unrelated lineages.', link: 'heliozoa' },
+    { q: 'Dinoflagellates have two flagella...', a: 'Lying in grooves, one around the cell and one trailing', w: ['On the front like oars', 'Inside the shell', 'That they never use'], why: 'The wrapped flagellum makes them spin as they swim.', link: 'euglenozoa' },
+    { q: 'Bodo saltans is a close relative of...', a: 'The trypanosomes that cause sleeping sickness', w: ['Water bears', 'Diatoms', 'Rotifers'], why: 'Bodo itself is harmless and grazes bacteria.', link: 'euglenozoa' },
+    { q: 'About how big is Bodo saltans?', a: 'About 4–10 µm', w: ['About 1 mm', 'About 0.1 mm', 'About 1 cm'], why: 'It is easy to miss; look for its jerky jumping.', link: 'euglenozoa' },
+    { q: 'What does Euglena store its food as?', a: 'Paramylon, a starch-like glucan', w: ['Oil droplets only', 'Glass', 'Chitin'], why: 'Paramylon grains are colorless bodies in the cell.', link: 'euglenozoa' },
+    { q: 'Which ciliate is a famous predator of Paramecium?', a: 'Didinium', w: ['Volvox', 'Spirogyra', 'Arcella'], why: 'It can swallow a Paramecium larger than itself.', link: 'ciliophora' }
+  ] },
+  { name: 'Tiny Animals', diff: 'Intermediate', title: 'Animalcule Hunter', qs: [
+    { q: 'How many legs does a tardigrade have?', a: 'Eight', w: ['Six', 'Four', 'Ten'], why: 'Four pairs of stubby, clawed legs.', link: 'tardigrada' },
+    { q: 'What is a tardigrade "tun"?', a: 'A dried, curled-up survival state', w: ['Its egg', 'Its mouth', 'A kind of moss'], why: 'Dried tardigrades have revived after about a decade.', link: 'tardigrada' },
+    { q: 'The rotifer mastax is...', a: 'A set of jaws for grinding food', w: ['A shell', 'An eye', 'A tail fin'], why: 'You can see it working inside the body.', link: 'rotifera' },
+    { q: 'Bdelloid rotifers are famous for...', a: 'Reproducing without males for millions of years', w: ['Living only in the sea', 'Building houses', 'Glowing in the dark'], why: 'They also survive drying out.', link: 'rotifera' },
+    { q: 'A gastrotrich is best recognized by...', a: 'A forked tail and a bristly or scaly back', w: ['Eight legs', 'A hinged shell', 'A spiral chloroplast'], why: 'They glide on cilia over debris.', link: 'gastrotricha' },
+    { q: 'Free-living nematodes move by...', a: 'Thrashing in an S-shape', w: ['Walking on legs', 'Swimming with cilia', 'Rolling'], why: 'They have muscles only along the length of the body.', link: 'nematoda' },
+    { q: 'The single eye of Cyclops is...', a: 'The naupliar eye that copepods share', w: ['A compound eye', 'A light-making organ', 'A shell spot'], why: 'It inspired the name of the one-eyed giants.', link: 'copepoda' },
+    { q: 'An ostracod looks like...', a: 'A tiny swimming clam with legs', w: ['A worm', 'A star', 'A sponge'], why: 'They are crustaceans in a hinged two-part shell.', link: 'ostracoda' },
+    { q: 'What can you watch beating through a Daphnia\'s clear shell?', a: 'Its heart', w: ['Its brain', 'Its gills on legs', 'Its eggs hatching every second'], why: 'It beats about 200–300 times a minute.', link: 'cladocera' },
+    { q: 'Larval water mites often...', a: 'Attach to aquatic insects as parasites', w: ['Live in the soil', 'Build cases', 'Make silk nets'], why: 'They later drop off and become predators.', link: 'hydracarina' },
+    { q: 'What are the bright droplets in Aeolosoma?', a: 'Colored glands in the skin', w: ['Stored algae', 'Eggs', 'Air bubbles'], why: 'Their color helps tell the species apart.', link: 'oligochaeta' },
+    { q: 'Chaetogaster worms living on snails...', a: 'Eat parasites that would infect the snail', w: ['Eat the snail', 'Lay eggs in the shell', 'Clean the snail\'s eyes'], why: 'A tiny bodyguard.', link: 'oligochaeta' }
+  ] },
+  { name: 'Algae and Builders', diff: 'Advanced', title: 'Algae Reader', qs: [
+    { q: 'How do raphid diatoms glide?', a: 'By secreting mucilage through a slit called the raphe', w: ['With flagella', 'With cilia', 'By jet propulsion'], why: 'Only pennate diatoms with a raphe can glide.', link: 'bacillariophyta' },
+    { q: 'Why do diatoms get smaller as they divide?', a: 'Each daughter builds a new half inside an old one', w: ['They are starving', 'Water dissolves them', 'They lose cilia'], why: 'Sex (an auxospore) restores the size.', link: 'bacillariophyta' },
+    { q: 'The dancing crystals at the ends of Closterium are...', a: 'Barium sulfate', w: ['Table salt', 'Ice', 'Gold'], why: 'They were long thought to be gypsum.', link: 'green-algae-desmids' },
+    { q: 'A desmid cell is made of...', a: 'Two mirror-image halves joined at a narrow isthmus', w: ['A chain of identical beads', 'A hollow ball of cells', 'A spiral'], why: 'Each daughter keeps one half and grows a new one.', link: 'green-algae-desmids' },
+    { q: 'You can recognize Spirogyra by...', a: 'Its spiral ribbon chloroplast', w: ['Eight legs', 'A glass shell', 'A red eyespot'], why: 'It is the classic "pond scum".', link: 'green-algae-desmids' },
+    { q: 'What is "ladder conjugation"?', a: 'Tubes forming between side-by-side filaments for sexual fusion', w: ['Cells climbing a stalk', 'A kind of cell death', 'Colonies stacking up'], why: 'Spirogyra and Zygnema do this.', link: 'green-algae-desmids' },
+    { q: 'Pediastrum colonies have cell numbers like 8, 16 or 32 because...', a: 'Cells divide in synchronized rounds', w: ['They fuse in pairs', 'The pond decides', 'It is random'], why: 'The colony looks almost computer-made.', link: 'green-algae-desmids' },
+    { q: 'In a Volvox colony...', a: 'Only a few cells reproduce; the rest swim and photosynthesize', w: ['Every cell reproduces', 'No cell has a flagellum', 'Cells share one nucleus'], why: 'An early split between body and germ cells.', link: 'volvocales' },
+    { q: 'Which cyanobacterium forms toxic blooms in nutrient-rich lakes?', a: 'Microcystis aeruginosa', w: ['Nostoc', 'Spirulina', 'Merismopedia'], why: 'Its toxins are called microcystins.', link: 'cyanobacteria' },
+    { q: 'Mougeotia\'s plate-like chloroplast can...', a: 'Turn edge-on in strong light', w: ['Leave the cell', 'Glow', 'Split into eight'], why: 'It faces weak light broadside and strong light edge-on.', link: 'green-algae-desmids' },
+    { q: 'Chloroplasts in plants are descended from...', a: 'A cyanobacterium engulfed long ago', w: ['A virus', 'A diatom', 'A fungus'], why: 'That event is called endosymbiosis.', link: 'cyanobacteria' },
+    { q: 'Freshwater sponges build their skeleton from...', a: 'Silica spicules', w: ['Calcium carbonate', 'Chitin', 'Keratin'], why: 'They survive winter as tough gemmules.', link: 'cnidaria-bryozoa-sponges' }
+  ] },
+  { name: 'Field Expert', diff: 'Expert', title: 'Field Microscopist', qs: [
+    { q: 'An eyepiece with field number 18 and a 10x objective show a field of view about...', a: '1.8 mm across', w: ['18 mm', '0.18 mm', '180 mm'], why: 'Field of view = field number ÷ objective power.', link: 'size' },
+    { q: 'What does the EPT index count?', a: 'Pollution-sensitive mayfly, stonefly and caddisfly larvae', w: ['Tardigrades and rotifers', 'Every bacterium', 'Fish species'], why: 'More EPT groups usually means cleaner water.', link: 'insecta-aquatic-larvae' },
+    { q: 'The plains clubtail\'s scientific name is now...', a: 'Gomphurus externus', w: ['Gomphus externus', 'Hagenius brevistylus', 'Anax junius'], why: 'Gomphurus was split from Gomphus; the dragonhunter is Hagenius.', link: 'insecta-aquatic-larvae' },
+    { q: 'Common stonefly (Perlidae) nymphs breathe with...', a: 'Branched gill tufts on the thorax', w: ['No gills at all', 'Gills on the tail only', 'A snorkel'], why: 'Look at the leg bases.', link: 'insecta-aquatic-larvae' },
+    { q: 'A flat, round larva stuck to a stream rock like a coin is a...', a: 'Water penny (beetle larva)', w: ['Flatworm', 'Leech', 'Snail egg'], why: 'Its shape resists fast current.', link: 'insecta-aquatic-larvae' },
+    { q: 'Hellgrammites are the larvae of...', a: 'Dobsonflies', w: ['Dragonflies', 'Mosquitoes', 'Water mites'], why: 'They can reach about 6 cm.', link: 'insecta-aquatic-larvae' },
+    { q: 'Why can Cristatella colonies move?', a: 'The whole colony creeps on a muscular sole', w: ['Currents push them', 'Fish carry them', 'They never move'], why: 'A few centimeters a day across a leaf.', link: 'cnidaria-bryozoa-sponges' },
+    { q: 'How many Nobel Prizes has C. elegans research led to?', a: 'Four (2002, 2006, 2008 and 2024)', w: ['One', 'Ten', 'None'], why: 'Cell lineage, RNA interference, GFP and microRNA.', link: 'nematoda' },
+    { q: 'A 2015 claim said 17.5% of a tardigrade genome came from other organisms. Later work found...', a: 'Most of it was contamination; the true share is about 1–2%', w: ['It was 50%', 'It was exactly right', 'Tardigrades have no DNA'], why: 'A good lesson in checking big claims.', link: 'tardigrada' },
+    { q: 'A fixed number of cells in the adult body, as in C. elegans and rotifers, is called...', a: 'Eutely', w: ['Mitosis', 'Parthenogenesis', 'Cryptobiosis'], why: 'Growth comes from cells getting bigger, not more numerous.', link: 'nematoda' },
+    { q: 'Why does a species card say "(genus)" under a photo?', a: 'No verified photo of the species was found, so a genus photo is shown', w: ['The photo is a drawing', 'The species is extinct', 'It is the author\'s photo'], why: 'Photos are accepted only from taxa verified inside the group.', link: 'help' },
+    { q: 'Which is the safest way to keep a wild sample alive for a few days?', a: 'A loosely covered jar out of direct sun, with some of the original water', w: ['A sealed jar in a hot car', 'Tap water in the freezer', 'Drying it on a slide'], why: 'Light, cool temperatures and air keep most life going.', link: 'field' }
+  ] }
+];
+var mg18Quiz = new BT.Quiz({ key: MG18_QUIZ_KEY, app: 'Microscopic Life Field Guide', mount: 'mg18Quiz', levels: MG18_LEVELS, bonusTitle: 'Master of the Drop', pass: 8, size: 10,
+  link: function (id) {
+    if (id === 'home') return { href: '#', label: 'Home', onclick: 'window.MicroscopeGuide.showHome();return false;' };
+    if (id === 'field') return { href: '#field-collection', label: 'Field Sampling & Equipment' };
+    if (id === 'help') return { href: '#help', label: 'Help & FAQ' };
+    if (id === 'size') return { href: '#', label: 'Size calculator', onclick: 'mgSizeOpen();return false;' };
+    var m = null; window.MicroscopeGuide.modules.some(function (x) { if (x.id === id) { m = x; return true; } return false; });
+    return m ? { href: '#' + id, label: mgPlain(m.commonName || m.scientificName) } : null;
+  } });
+MG_PAGES.quizlv = { tpl: 'mgQuizLvTpl', nav: 'nav-quizlv', hash: 'quiz-levels', name: 'Quiz levels', icon: '\ud83c\udfc5', after: function () { mg18Quiz.render(); } };
+
+// ── Photo check (in the private Media review page) ──
+function mg18PhotoItems() {
+  var G = window.MicroscopeGuide, out = [];
+  Object.keys(mgSpeciesIndex).forEach(function (slug) {
+    var ix = mgSpeciesIndex[slug], m = G.modules[ix.mi], sp = m.speciesProfiles[ix.si];
+    out.push({ id: slug, name: mgPlain(sp.commonName || mgSpName(sp)), sci: mgSpName(sp), kind: m.id });
+  });
+  return out;
+}
+function mg18PhotoLookup(it) {
+  var ix = mgSpeciesIndex[it.id];
+  if (!ix) return Promise.resolve({ status: 'missing', note: 'not found' });
+  var sp = window.MicroscopeGuide.modules[ix.mi].speciesProfiles[ix.si];
+  var ov = MG_PHOTO_OVERRIDES[it.id];
+  if (ov && ov.src) return Promise.resolve({ status: 'ok', source: ov.author ? 'Author\u2019s photo' : 'Built in', image: ov.src, credit: ov.credit || '', page: ov.link || '' });
+  var key = mgSpTaxon(sp, it.id);
+  if (!key) return Promise.resolve({ status: 'missing', note: 'no genus to look up' });
+  return mgEnsureBasic(key).then(function (rec) {
+    var ph = mgMainPhoto({ slug: it.id }, rec);
+    if (!ph) return { status: 'missing', note: rec && rec.matched ? 'no free photo for ' + mgVerifiedLabel(rec) : (navigator.onLine ? 'no verified taxon' : 'offline') };
+    return { status: 'ok', source: rec.w && rec.w.src === ph.src ? 'Wikipedia' : 'iNaturalist', image: ph.src, credit: ph.credit || '', page: ph.page || '', note: mgVerifiedLabel(rec) };
+  });
+}
+function mg18OnPick(slug, pick) {
+  if (pick) MG_PHOTO_OVERRIDES[slug] = { src: pick.src, credit: pick.credit || '', link: pick.page || '' };
+  else if (MG_PHOTO_OVERRIDES[slug] && !MG_PHOTO_OVERRIDES[slug].author) delete MG_PHOTO_OVERRIDES[slug];
+}
+var mg18Photo = null;
+function mg18PhotoMount() {
+  var box = document.getElementById('mg18PhotoCheck');
+  if (!box) return;
+  if (!mg18Photo) mg18Photo = new BT.PhotoCheck({ mount: 'mg18PhotoCheck', app: 'microscopy-guide', version: APP_VERSION, picksKey: MG18_PICKS_KEY, items: mg18PhotoItems, lookup: mg18PhotoLookup, onPick: mg18OnPick });
+  mg18Photo.render();
+}
+
+// ── Start ──
+function mg18Init() {
+  // Quiz levels in Tools, right after the photo quiz
+  var q = document.getElementById('mgToolQuiz');
+  if (q && !document.getElementById('nav-quizlv')) {
+    var d = document.createElement('div');
+    d.className = 'nav-item'; d.id = 'nav-quizlv'; d.setAttribute('role', 'button'); d.setAttribute('tabindex', '0');
+    d.innerHTML = '<span class="nav-item-icon">\ud83c\udfc5</span><span class="nav-item-text"><span class="nav-item-name">Quiz levels</span><span class="nav-item-scientific">Five levels, medals and a certificate</span></span>';
+    var go = function () { mgShowPage('quizlv'); };
+    d.addEventListener('click', go);
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    q.parentNode.insertBefore(d, q.nextSibling);
+  }
+  if (location.hash === '#quiz-levels') mgShowPage('quizlv');
+  // Escape closes the search window (its backdrop is mouse-only)
+  document.addEventListener('keydown', function (e) {
+    var m = document.getElementById('search-modal');
+    if (e.key === 'Escape' && m && m.classList.contains('active')) window.MicroscopeGuide.closeSearch();
+  });
+}
 </script>
 </body>
 </html>
