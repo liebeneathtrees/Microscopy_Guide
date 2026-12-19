@@ -1780,6 +1780,27 @@ html[data-theme="dark"] .mg-vis { color:#a3b4c2; }
 html[data-theme="dark"] .mg-xl-link { color:#8fd694; }
 html[data-theme="dark"] .mg-gallery-empty { color:#c5d3de; }
 </style>
+
+<style data-file="bt-bottom.css">
+/* Phone bottom bar (family standard, 19 Dec 2026): four main sections and Menu, phones and small tablets only */
+.bt-bottom{display:none}
+@media (max-width:1024px){
+  .bt-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:950;height:calc(60px + env(safe-area-inset-bottom, 0px));padding:0 4px env(safe-area-inset-bottom, 0px);
+    background:var(--color-primary, #2c5f7c);border-top:1px solid rgba(255,255,255,0.18);box-shadow:0 -4px 18px rgba(0,0,0,0.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .bt-bottom button{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:6px 2px 4px;
+    border:0;background:transparent;color:rgba(255,255,255,0.86);font-family:inherit;font-size:0.7rem;font-weight:600;line-height:1.1;letter-spacing:0.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bt-bottom .bt-bottom-ic{font-size:1.25rem;line-height:1}
+  .bt-bottom .bt-bottom-lb{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bt-bottom button.on{color:#ffffff}
+  .bt-bottom button.on::before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#ffffff}
+  .bt-bottom button:focus-visible{outline:2px solid #ffd479;outline-offset:-3px;border-radius:8px}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom, 0px))}
+  .mg-cmp-tray{bottom:calc(60px + 0.6rem + env(safe-area-inset-bottom, 0px))}
+  .mg-cmp-tray:not(.show){transform:translate(-50%, calc(100% + 60px + 2rem));visibility:hidden}
+}
+@media print{.bt-bottom{display:none !important}}
+html[data-theme="dark"] .bt-bottom{background:#13232e}
+</style>
 </head>
 <body>
     <a class="bt-skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');if(m){m.focus();m.scrollIntoView();}">Skip to content</a>
@@ -2378,7 +2399,7 @@ html[data-theme="dark"] .mg-gallery-empty { color:#c5d3de; }
     <script>
 // Version: change this one value once per session or major change (V5.2, V5.3 ...).
 // It shows at the top of the sidebar (also the phone menu) and is saved in My Samples backups.
-var APP_VERSION = 'V5.6';
+var APP_VERSION = 'V5.7';
 // Keyboard: Enter or Space on items marked data-kb (sidebar items, search results). Audit batch C.
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -19025,6 +19046,74 @@ function mg18Init() {
     if (e.key === 'Escape' && m && m.classList.contains('active')) window.MicroscopeGuide.closeSearch();
   });
 }
+</script>
+
+<script data-file="bt-bottom.js">
+// Phone bottom bar (family standard, 19 Dec 2026). Four main sections and Menu; Menu opens the existing sidebar,
+// so every page stays one tap further away. The bar only shows on phones and small tablets (CSS); it marks the
+// current section by watching the sidebar's own active item, so it follows every way of changing pages.
+(function () {
+  var TABS = [
+    { key: 'home', icon: '🏠', label: 'Home', go: function () { showHome(); }, match: ['nav-home'] },
+    { key: 'identify', icon: '🧭', label: 'Identify', go: function () { mgIdOpen(); }, match: [] },
+    { key: 'sampling', icon: '🧪', label: 'Sampling', go: function () { mgShowPage('field'); }, match: ['nav-field'] },
+    { key: 'samples', icon: '🧫', label: 'My samples', go: function () { mgSamplesOpen(); }, match: [] },
+    { key: 'menu', icon: '\u2630', label: 'Menu', go: function () { document.getElementById('sidebar').classList.add('mobile-open'); }, match: [], menu: true }
+  ];
+  function sideOpen() { try { return document.getElementById('sidebar').classList.contains('mobile-open'); } catch (e) { return false; } }
+  function current() {
+var hv = document.getElementById('home-view'); if (hv && hv.classList.contains('active')) return 'home';
+    var mv = document.getElementById('module-view'), nf = document.getElementById('nav-field');
+    if (mv && mv.classList.contains('mg-page-mode') && nf && nf.classList.contains('active')) return 'sampling';
+    return '';
+    var a = document.querySelector('#sidebar .nav-item.active');
+    if (!a) return '';
+    var id = a.getAttribute('data-id') || a.id || '';
+    for (var i = 0; i < TABS.length; i++) if (TABS[i].match.indexOf(id) >= 0) return TABS[i].key;
+    return '';
+  }
+  function sync() {
+    var bar = document.getElementById('btBottom'); if (!bar) return;
+    var cur = current(), open = sideOpen();
+    Array.prototype.forEach.call(bar.querySelectorAll('button[data-bb]'), function (b) {
+      var k = b.getAttribute('data-bb');
+      if (k === 'menu') { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.classList.toggle('on', open); return; }
+      var on = !open && k === cur;
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
+  function build() {
+    if (document.getElementById('btBottom')) return;
+    var nav = document.createElement('nav');
+    nav.id = 'btBottom'; nav.className = 'bt-bottom'; nav.setAttribute('aria-label', 'Main sections');
+    var h = '';
+    for (var i = 0; i < TABS.length; i++) {
+      var t = TABS[i];
+      h += '<button type="button" data-bb="' + t.key + '"' + (t.menu ? ' aria-haspopup="true" aria-expanded="false" aria-controls="sidebar"' : '') + '>' +
+        '<span class="bt-bottom-ic" aria-hidden="true">' + t.icon + '</span><span class="bt-bottom-lb">' + t.label + '</span></button>';
+    }
+    nav.innerHTML = h;
+    document.body.appendChild(nav);
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-bb]') : null; if (!b) return;
+      var k = b.getAttribute('data-bb'), t = null;
+      for (var i = 0; i < TABS.length; i++) if (TABS[i].key === k) t = TABS[i];
+      if (!t) return;
+      if (!t.menu && t.match.length && k === current() && !sideOpen()) { window.scrollTo(0, 0); return; }
+      t.go(); setTimeout(sync, 0);
+    });
+    var side = document.getElementById('sidebar');
+    if (side && window.MutationObserver) new MutationObserver(sync).observe(side, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    var watch = ['home-view', 'module-view'];
+    for (var w = 0; w < watch.length; w++) { var el = document.getElementById(watch[w]); if (el && window.MutationObserver) new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class'] }); }
+    window.addEventListener('hashchange', function () { setTimeout(sync, 0); });
+    sync();
+  }
+  window.btBottomSync = sync;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); });
+  else setTimeout(build, 0);
+})();
 </script>
 </body>
 </html>
